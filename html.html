@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>HTML elements, UI Component</title>
+    <meta name="description" content="The core parts as plain HTML elements. One script, no framework." />
+    <!-- snippet: setup -->
+    <script type="module" src="./elements/ui-elements.js"></script>
+    <!-- end -->
+    <style>
+      :root { color-scheme: light dark; --bg: #eef2fb; --ink: #131722; --soft: #5b6475; --line: #0002; --pane: #fffc; }
+      :root[data-dark] { color-scheme: dark; --bg: #0d1018; --ink: #eef1f8; --soft: #a1a9ba; --line: #fff3; --pane: #ffffff0d; }
+      :root[data-light] { color-scheme: light; }
+      * { box-sizing: border-box; }
+      :not(:defined) { visibility: hidden; }
+      body { margin: 0; padding: 24px max(16px, calc(50vw - 560px)) 80px; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+      h1 { margin: 24px 0 4px; font-size: 34px; line-height: 1.15; } h2 { margin: 0; font-size: 19px; } p { margin: 0; color: var(--soft); max-width: 62ch; }
+      a { color: inherit; }
+      .settings { position: sticky; top: 10px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; width: fit-content; max-width: 100%; margin-top: 20px; padding: 10px 16px; border-radius: 18px; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px var(--line); }
+      .settings label { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+      .settings select, .settings input { font: inherit; min-height: 34px; }
+      article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 28px; padding: 30px 0; border-top: 1px solid var(--line); align-items: start; }
+      article:first-of-type { margin-top: 26px; } article h2 { grid-column: 1 / -1; }
+      .try { display: grid; gap: 14px; min-width: 0; } .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      pre { margin: 0; padding: 16px; min-width: 0; overflow: auto; border-radius: 14px; background: var(--pane); box-shadow: inset 0 0 0 1px var(--line); font: 13px/1.55 ui-monospace, Menlo, monospace; tab-size: 2; }
+      output { color: var(--soft); font-size: 14px; }
+      @media (max-width: 760px) { article { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <a href="./">All components</a>
+    <h1>HTML elements</h1>
+    <p>The core parts for pages that use no framework, or a different one. This page is plain HTML with one script.</p>
+
+    <ui-theme id="theme" color="#2F6BFF" feel="play">
+      <div class="settings">
+        <label>Color <input type="color" id="color" value="#2f6bff" /></label>
+        <label>Feel <select id="feel"><option value="play">Play</option><option value="work">Work</option><option value="editorial">Editorial</option><option value="bold">Bold</option><option value="pixel">Pixel</option><option value="harvest">Harvest</option></select></label>
+        <label>Light or dark <select id="scheme"><option value="system">As the device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      </div>
+
+      <article id="theme-demo"><h2>One color, one feel</h2><div class="try"><p>Everything inside follows. Change both above.</p></div>
+<!-- snippet: theme -->
+<ui-theme color="#2F6BFF" feel="play" scheme="system">
+  <!-- your page -->
+</ui-theme>
+<!-- end -->
+      </article>
+
+      <article><h2>Buttons</h2><div class="try row">
+<!-- snippet: button -->
+<ui-button label="Save trip" icon="heart" tone="accent"></ui-button>
+<ui-button label="Share"></ui-button>
+<!-- end -->
+<!-- snippet: iconbutton -->
+<ui-icon-button label="Search" icon="search"></ui-icon-button>
+<!-- end -->
+<!-- snippet: menu -->
+<ui-menu label="More" icon="more" items='[
+  { "value": "copy", "label": "Copy link", "icon": "copy" },
+  { "value": "delete", "label": "Delete", "icon": "trash", "danger": true }
+]'></ui-menu>
+<!-- end -->
+<!-- snippet: tooltip -->
+<ui-tooltip text="Only you can see this">
+  <ui-tag label="Private" icon="lock"></ui-tag>
+</ui-tooltip>
+<!-- end -->
+      </div></article>
+
+      <article><h2>Choices</h2><div class="try">
+<!-- snippet: switch -->
+<ui-switch label="Alerts" checked></ui-switch>
+<!-- end -->
+<!-- snippet: checkbox -->
+<ui-checkbox label="Email me about price drops" detail="At most one a day"></ui-checkbox>
+<!-- end -->
+<!-- snippet: radio -->
+<ui-radio-group label="Room" options="Double, Twin, Suite" value="Twin"></ui-radio-group>
+<!-- end -->
+<!-- snippet: segmented -->
+<ui-segmented label="Time" options="Day, Week, Month" value="Week"></ui-segmented>
+<!-- end -->
+<!-- snippet: select -->
+<ui-select label="City" options="Lisbon, Kyoto, Oslo, Lima" value="Lisbon"></ui-select>
+<!-- end -->
+<!-- snippet: chip -->
+<ui-chip label="Museums" selected></ui-chip>
+<!-- end -->
+      </div></article>
+
+      <article><h2>Values</h2><div class="try">
+<!-- snippet: slider -->
+<ui-slider label="Price" value="120" min="40" max="400" step="10" prefix="$"></ui-slider>
+<!-- end -->
+<!-- snippet: stepper -->
+<ui-stepper label="Guests" value="2" min="1" max="8"></ui-stepper>
+<!-- end -->
+<!-- snippet: rating -->
+<ui-rating label="Your stay" value="4"></ui-rating>
+<!-- end -->
+<!-- snippet: searchbar -->
+<ui-search placeholder="Search trips"></ui-search>
+<!-- end -->
+      </div></article>
+
+      <article><h2>In a form</h2><div class="try">
+<!-- snippet: form -->
+<form id="book">
+  <ui-text-field name="email" label="Email" type="email" icon="mail" required></ui-text-field>
+  <ui-checkbox name="news" label="Send me news"></ui-checkbox>
+  <ui-button type="submit" label="Book" tone="accent"></ui-button>
+</form>
+
+<script type="module">
+  const form = document.querySelector('#book');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { email } = Object.fromEntries(new FormData(form));
+    uiToast({ title: 'Booked', message: email, tone: 'success' });
+  });
+</script>
+<!-- end -->
+      </div></article>
+
+      <article><h2>Cards and numbers</h2><div class="try">
+<!-- snippet: card -->
+<ui-card>
+  <h3>Lisbon</h3>
+  <p>12 to 19 May, 2 people</p>
+</ui-card>
+<!-- end -->
+<!-- snippet: stat -->
+<ui-stat label="Revenue" value="12840" prefix="$" icon="wallet" delta="8.2" versus="vs last week" trend="[8, 9, 7, 11, 10, 13]"></ui-stat>
+<!-- end -->
+<!-- snippet: progress -->
+<ui-progress label="Upload" value="0.6"></ui-progress>
+<!-- end -->
+<!-- snippet: avatar -->
+<ui-avatar name="Mira Holm" online></ui-avatar>
+<!-- end -->
+<!-- snippet: tag -->
+<ui-tag label="Paid" tone="success" icon="check"></ui-tag>
+<!-- end -->
+<!-- snippet: banner -->
+<ui-banner heading="Your card runs out soon" message="Add a new one before May." tone="warning" action="Add a card" dismissible></ui-banner>
+<!-- end -->
+      </div></article>
+
+      <article><h2>Panels</h2><div class="try">
+<!-- snippet: sheet -->
+<ui-button label="Open the sheet" onclick="trip.open = true"></ui-button>
+
+<ui-sheet id="trip" heading="Your trip">
+  <p>Anything can go in here.</p>
+</ui-sheet>
+<!-- end -->
+<!-- snippet: dialog -->
+<ui-button label="Delete the trip" tone="danger" onclick="ask.open = true"></ui-button>
+
+<ui-dialog id="ask" heading="Delete this trip?" message="This cannot be undone." confirm="Delete" cancel="Keep" tone="danger"></ui-dialog>
+
+<script type="module">
+  ask.addEventListener('confirm', () => uiToast('Deleted'));
+</script>
+<!-- end -->
+<!-- snippet: tabbar -->
+<ui-tab-bar label="Main" value="home" tabs='[
+  { "value": "home", "label": "Home", "icon": "home" },
+  { "value": "search", "label": "Search", "icon": "search" },
+  { "value": "inbox", "label": "Inbox", "icon": "inbox", "badge": 3 }
+]'></ui-tab-bar>
+<!-- end -->
+<!-- snippet: toast -->
+<ui-button label="Show a message" onclick="uiToast({ title: 'Trip saved', tone: 'success' })"></ui-button>
+<!-- end -->
+      </div></article>
+
+      <article><h2>Charts</h2><div class="try">
+<!-- snippet: chart -->
+<ui-line-chart label="Sales" prefix="$" labels="Mon, Tue, Wed, Thu, Fri" series='[
+  { "name": "Now", "data": [18, 21, 20, 26, 31] },
+  { "name": "Before", "data": [17, 19, 20, 22, 27] }
+]'></ui-line-chart>
+<!-- end -->
+<!-- snippet: bars -->
+<ui-bar-chart label="Visits" labels="Mon, Tue, Wed, Thu, Fri" series='[{ "name": "Visits", "data": [420, 510, 480, 630, 720] }]'></ui-bar-chart>
+<!-- end -->
+<!-- snippet: donut -->
+<ui-donut total="of sales" suffix="%" parts='[{ "name": "Shop", "value": 48 }, { "name": "Web", "value": 34 }, { "name": "Market", "value": 18 }]'></ui-donut>
+<!-- end -->
+      </div></article>
+
+      <article><h2>Table</h2><div class="try">
+<!-- snippet: datagrid -->
+<ui-table id="orders" label="Orders" columns="id, customer, total" height="280" selectable></ui-table>
+
+<script type="module">
+  orders.rows = Array.from({ length: 5000 }, (_, i) => ({ id: i + 1, customer: ['Mira', 'Tom', 'Ana'][i % 3], total: 20 + ((i * 37) % 400) }));
+  orders.addEventListener('open', (e) => uiToast(`Order ${e.detail.id}`));
+  orders.addEventListener('change', () => console.log(orders.selected));
+</script>
+<!-- end -->
+      </div></article>
+    </ui-theme>
+
+    <script type="module">
+      // Shows the code of each sample beside it, read from this very file.
+      const source = await (await fetch(location.href.split('#')[0])).text();
+      const samples = [...source.matchAll(/<!-- snippet: (\w+) -->\n([\s\S]*?)\n *<!-- end -->/g)].map((m) => ({ name: m[1], code: m[2] }));
+      let at = 1; // the first one is the script in the head
+      for (const article of document.querySelectorAll('article')) {
+        const count = article.innerHTML.match(/<!-- snippet:/g)?.length ?? 0;
+        const pre = document.createElement('pre');
+        pre.tabIndex = 0;
+        pre.setAttribute('aria-label', `Code: ${article.querySelector('h2').textContent}`);
+        pre.textContent = samples.slice(at, at + count).map((s) => s.code).join('\n\n');
+        article.append(pre);
+        at += count;
+      }
+
+      const theme = document.querySelector('#theme');
+      const wanted = new URLSearchParams(location.search);
+      const look = () => {
+        document.documentElement.toggleAttribute('data-light', scheme.value === 'light');
+        document.documentElement.toggleAttribute('data-dark', scheme.value === 'dark' || (scheme.value === 'system' && matchMedia('(prefers-color-scheme: dark)').matches));
+      };
+      for (const input of [color, feel, scheme]) {
+        if (wanted.get(input.id)) input.value = (input.id === 'color' ? '#' : '') + wanted.get(input.id);
+        input.oninput = () => { theme.setAttribute(input.id, input.value); look(); };
+        input.oninput();
+      }
+    </script>
+  </body>
+</html>
