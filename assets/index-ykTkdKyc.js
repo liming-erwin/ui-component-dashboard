@@ -1828,16 +1828,18 @@ return (
       <Row key={city} title={city} detail="Four days" icon={<Icon name="plane" />} />
     ))}
   </List>
-</Screen>`},onboarding:{swift:`@State private var pages = [
-    UCOnboardingPage("Plan it once", message: "Flights, rooms and tickets in one place, on every phone you own.", systemImage: "airplane"),
-    UCOnboardingPage("Go together", message: "Invite friends. Everyone sees the same plan and can add to it.", systemImage: "person.2"),
-    UCOnboardingPage("Keep the memories", message: "Your photos sort themselves by day and place.", image: samplePhotos[1].image),
-]
+</Screen>`},onboarding:{swift:`    @State private var pages = [
+        UCOnboardingPage("Plan it once", message: "Flights, rooms and tickets in one place, on every phone you own.", systemImage: "airplane"),
+        UCOnboardingPage("Go together", message: "Invite friends. Everyone sees the same plan and can add to it.", systemImage: "person.2"),
+        UCOnboardingPage("Keep the memories", message: "Your photos sort themselves by day and place.", image: samplePhotos[1].image),
+    ]
 
-var body: some View {
-    UCOnboardingScreen(pages) { dismiss() }
-        .toolbarVisibility(.hidden, for: .navigationBar)
-}`,kotlin:`OnboardingScreen(
+    var body: some View {
+        UCOnboardingScreen(pages) { dismiss() }
+#if os(iOS)
+            .toolbarVisibility(.hidden, for: .navigationBar)
+#endif
+    }`,kotlin:`OnboardingScreen(
     listOf(
         OnboardingPage("Plan it once", "Flights, rooms and tickets in one place, on every phone you own.", Icons.plane),
         OnboardingPage("Go together", "Invite friends. Everyone sees the same plan and can add to it.", Icons.users),
