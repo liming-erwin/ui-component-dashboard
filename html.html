@@ -33,16 +33,15 @@
     <h1>HTML elements</h1>
     <p>The core parts for pages that use no framework, or a different one. This page is plain HTML with one script.</p>
 
-    <ui-theme id="theme" color="#2F6BFF" feel="play">
+    <ui-theme id="theme" color="#2F6BFF">
       <div class="settings">
         <label>Color <input type="color" id="color" value="#2f6bff" /></label>
-        <label>Feel <select id="feel"><option value="play">Play</option><option value="work">Work</option><option value="editorial">Editorial</option><option value="bold">Bold</option><option value="pixel">Pixel</option><option value="harvest">Harvest</option></select></label>
         <label>Light or dark <select id="scheme"><option value="system">As the device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
       </div>
 
-      <article id="theme-demo"><h2>One color, one feel</h2><div class="try"><p>Everything inside follows. Change both above.</p></div>
+      <article id="theme-demo"><h2>One color</h2><div class="try"><p>Everything inside follows. Change the color above.</p></div>
 <!-- snippet: theme -->
-<ui-theme color="#2F6BFF" feel="play" scheme="system">
+<ui-theme color="#2F6BFF" scheme="system">
   <!-- your page -->
 </ui-theme>
 <!-- end -->
@@ -226,7 +225,7 @@
         document.documentElement.toggleAttribute('data-light', scheme.value === 'light');
         document.documentElement.toggleAttribute('data-dark', scheme.value === 'dark' || (scheme.value === 'system' && matchMedia('(prefers-color-scheme: dark)').matches));
       };
-      for (const input of [color, feel, scheme]) {
+      for (const input of [color, scheme]) {
         if (wanted.get(input.id)) input.value = (input.id === 'color' ? '#' : '') + wanted.get(input.id);
         input.oninput = () => { theme.setAttribute(input.id, input.value); look(); };
         input.oninput();
